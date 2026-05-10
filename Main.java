@@ -82,42 +82,73 @@ public class Main {
         System.out.println("Format: Nama Menu = Jumlah (Contoh: Nasi Padang = 2)");
         System.out.println("Tekan Enter tanpa mengetik apa-apa jika sudah selesai sebelum 4 menu.");
         
-        // Meminta input tanpa struktur pengulangan (menggunakan nested if)
+        // Pesanan 1
         System.out.print("Pesanan 1: ");
         String input1 = scanner.nextLine();
         if (!input1.isEmpty()) {
-            parseInput(1, input1, menuArray);
-            
+            boolean ok1 = parseInput(1, input1, menuArray);
+            if (!ok1) {
+                System.out.println("Input tidak valid. Silakan coba lagi untuk Pesanan 1.");
+                System.out.print("Pesanan 1 (Ulang): ");
+                input1 = scanner.nextLine();
+                if (!input1.isEmpty()) parseInput(1, input1, menuArray);
+            }
+
+            // Pesanan 2
             System.out.print("Pesanan 2: ");
             String input2 = scanner.nextLine();
             if (!input2.isEmpty()) {
-                parseInput(2, input2, menuArray);
-                
+                boolean ok2 = parseInput(2, input2, menuArray);
+                if (!ok2) {
+                    System.out.println("Input tidak valid. Silakan coba lagi untuk Pesanan 2.");
+                    System.out.print("Pesanan 2 (Ulang): ");
+                    input2 = scanner.nextLine();
+                    if (!input2.isEmpty()) parseInput(2, input2, menuArray);
+                }
+
+                // Pesanan 3
                 System.out.print("Pesanan 3: ");
                 String input3 = scanner.nextLine();
                 if (!input3.isEmpty()) {
-                    parseInput(3, input3, menuArray);
-                    
+                    boolean ok3 = parseInput(3, input3, menuArray);
+                    if (!ok3) {
+                        System.out.println("Input tidak valid. Silakan coba lagi untuk Pesanan 3.");
+                        System.out.print("Pesanan 3 (Ulang): ");
+                        input3 = scanner.nextLine();
+                        if (!input3.isEmpty()) parseInput(3, input3, menuArray);
+                    }
+
+                    // Pesanan 4
                     System.out.print("Pesanan 4: ");
                     String input4 = scanner.nextLine();
                     if (!input4.isEmpty()) {
-                        parseInput(4, input4, menuArray);
+                        boolean ok4 = parseInput(4, input4, menuArray);
+                        if (!ok4) {
+                            System.out.println("Input tidak valid. Silakan coba lagi untuk Pesanan 4.");
+                            System.out.print("Pesanan 4 (Ulang): ");
+                            input4 = scanner.nextLine();
+                            if (!input4.isEmpty()) parseInput(4, input4, menuArray);
+                        }
                     }
                 }
             }
         }
     }
     
-    public static void parseInput(int index, String input, Menu[] menuArray) {
+    public static boolean parseInput(int index, String input, Menu[] menuArray) {
         String[] parts = input.split("=");
-        // Struktur if-else dasar
         if (parts.length == 2) {
             String nama = parts[0].trim();
-            int qty = Integer.parseInt(parts[1].trim());
+            int qty;
+            try {
+                qty = Integer.parseInt(parts[1].trim());
+            } catch (NumberFormatException e) {
+                System.out.println("Jumlah harus berupa angka!");
+                return false;
+            }
             
             Menu m = cariMenu(menuArray, nama);
             if (m != null) {
-                // Struktur switch case
                 switch(index) {
                     case 1:
                         nama1 = m.nama; qty1 = qty; harga1 = m.harga; kat1 = m.kategori;
@@ -132,11 +163,14 @@ public class Main {
                         nama4 = m.nama; qty4 = qty; harga4 = m.harga; kat4 = m.kategori;
                         break;
                 }
+                return true;
             } else {
                 System.out.println("Menu '" + nama + "' tidak ditemukan di daftar!");
+                return false;
             }
         } else {
             System.out.println("Format pesanan salah! Harus 'Nama Menu = Jumlah'");
+            return false;
         }
     }
 
